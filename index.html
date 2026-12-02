@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Топ-100 имён</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <header class="app-header">
+      <h1>Топ-100 имён</h1>
+      <div id="progress">Загрузка...</div>
+    </header>
+
+    <!-- Экран сравнения -->
+    <section id="game-screen" class="hidden">
+      <div class="arena">
+        <button id="card-left" class="card" type="button"></button>
+        <span class="vs">VS</span>
+        <button id="card-right" class="card" type="button"></button>
+      </div>
+
+      <div class="controls">
+        <button class="button ghost" id="btn-draw" type="button">Ничья</button>
+        <button class="button ghost" id="btn-undo" type="button">Отменить шаг</button>
+        <button class="button" id="btn-show-results" type="button">Показать текущий топ</button>
+        <button class="button ghost" id="btn-reset" type="button">Начать заново</button>
+      </div>
+    </section>
+
+    <!-- Экран рейтинга -->
+    <section id="result-screen" class="hidden">
+      <h2>Рейтинг имён</h2>
+      <div class="controls">
+        <button class="button" id="btn-back" type="button">Вернуться к сравнению</button>
+        <button class="button ghost" id="btn-restart" type="button">Начать заново</button>
+      </div>
+      <ol id="ranking-list"></ol>
+    </section>
+
+    <!-- Экран ошибки -->
+    <section id="error-screen" class="hidden"></section>
+  </main>
+
+  <script src="names.js"></script>
+</body>
+</html>

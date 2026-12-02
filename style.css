@@ -1,0 +1,263 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-size: inherit;
+  font-weight: 400;
+  border: none;
+}
+
+@font-face {
+  font-family: 'Dinara';
+  src: url('Dinara-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Dinara';
+  src: url('Dinara-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+
+:root {
+  --color-primary: #17e;
+  --color-primary-hover: rgb(11, 92, 222);
+  --color-bg: #f3f2f9;
+  --color-card: #faf8fd;
+  --color: #21272f;
+  --box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+  --border-radius: 30px;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color);
+  font-family: 'Dinara', sans-serif;
+  font-weight: 400;
+  font-size: 1.25rem;
+}
+
+#app {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.vs {
+  align-self: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.button {
+  font-size: inherit;
+  font-weight: inherit;
+  background-color: var(--color-primary);
+  color: #faf8fd;
+  border: none;
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  box-shadow: var(--box-shadow);
+  border-radius: var(--border-radius);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+
+  &:hover {
+    background-color: var(--color-primary-hover);
+  }
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.button.ghost {
+  font-size: inherit;
+  font-weight: inherit;
+  background-color: transparent;
+  border: solid 2px var(--color-primary);
+  color: var(--color-primary);
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  box-shadow: var(--box-shadow);
+  border-radius: var(--border-radius);
+
+  &:hover {
+    background-color: var(--color-primary);
+    color: #faf8fd;
+  }
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+.button:disabled:hover {
+  background-color: var(--color-primary);
+}
+.button.ghost:disabled:hover {
+  background-color: transparent;
+  color: var(--color-primary);
+}
+
+.card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 160px;
+  padding: 16px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  background-color: var(--color-card);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  overflow-wrap: anywhere;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  /* Анимируем только transform/shadow, а не всё подряд — убирает пролаги */
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+}
+.card:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 24px;
+  font-weight: bold;
+
+  & > h1 {
+    font-size: 2rem;
+    padding-bottom: 1rem;
+    font-weight: 700;
+  }
+}
+
+#progress {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+}
+
+.arena {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+#result-screen > h2,
+#error-screen {
+  text-align: center;
+}
+#result-screen > h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+#error-screen {
+  color: #c0392b;
+}
+
+#ranking-list {
+  list-style: none;
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#ranking-list > li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background-color: var(--color-card);
+  border-radius: 16px;
+  box-shadow: var(--box-shadow);
+}
+
+.rank-num {
+  flex: 0 0 2rem;
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #8a8f98;
+}
+.rank-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rank-name {
+  overflow-wrap: anywhere;
+}
+.rank-meta {
+  font-size: 0.8rem;
+  color: #8a8f98;
+  font-variant-numeric: tabular-nums;
+}
+.rank-rating {
+  flex: 0 0 auto;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-primary);
+}
+
+/* Лёгкое выделение первой тройки */
+#ranking-list > li:nth-child(1) .rank-num { color: #d4a017; }
+#ranking-list > li:nth-child(2) .rank-num { color: #9aa0a6; }
+#ranking-list > li:nth-child(3) .rank-num { color: #b87333; }
+
+/* Адаптив: на узких экранах карточки встают в колонку */
+@media (max-width: 560px) {
+  body {
+    padding: 12px;
+    font-size: 1.1rem;
+  }
+  .app-header > h1 {
+    font-size: 1.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .arena {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card {
+    min-height: 96px;
+    width: 100%;
+    font-size: 1.25rem;
+  }
+  .controls .button {
+    flex: 1 1 auto;
+  }
+  #ranking-list {
+    max-width: none;
+  }
+}
